@@ -13,33 +13,24 @@ hl.env("QT_STYLE_OVERRIDE", "kvantum")
 hl.curve("linear",         { type = "bezier", points = { { 0, 0 },      { 1, 1 } } })
 hl.curve("md3_standard",   { type = "bezier", points = { { 0.2, 0 },    { 0, 1 } } })
 hl.curve("md3_decel",      { type = "bezier", points = { { 0.05, 0.7 }, { 0.1, 1 } } })
-hl.curve("md3_accel",      { type = "bezier", points = { { 0.3, 0 },    { 0.8, 0.15 } } })
-hl.curve("overshot",       { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.1 } } })
-hl.curve("crazyshot",      { type = "bezier", points = { { 0.1, 1.5 },  { 0.76, 0.92 } } })
-hl.curve("hyprnostretch",  { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.0 } } })
 hl.curve("fluent_decel",   { type = "bezier", points = { { 0.1, 1 },    { 0, 1 } } })
-hl.curve("easeInOutCirc",  { type = "bezier", points = { { 0.85, 0 },   { 0.15, 1 } } })
 hl.curve("easeOutCirc",    { type = "bezier", points = { { 0, 0.55 },   { 0.45, 1 } } })
-hl.curve("easeOutExpo",    { type = "bezier", points = { { 0.16, 1 },   { 0.3, 1 } } })
-hl.curve("softBounce",     { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.02 } } })
-hl.curve("popBounce",      { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
+hl.curve("softBounce",     { type = "bezier", points = { { 0.15, 0.85 }, { 0.25, 1.02 } } })
 
 -- Animations
-hl.animation({ leaf = "windows",          enabled = true, speed = 3,  bezier = "softBounce", style = "slide" })
-hl.animation({ leaf = "windowsMove",      enabled = true, speed = 3,  bezier = "softBounce" })
+hl.animation({ leaf = "windows",          enabled = true, speed = 4,  bezier = "easeOutCirc", style = "popin 90%" })
+hl.animation({ leaf = "windowsMove",      enabled = true, speed = 3,  bezier = "md3_decel" })
 hl.animation({ leaf = "border",           enabled = true, speed = 10, bezier = "default" })
 hl.animation({ leaf = "fade",             enabled = true, speed = 3,  bezier = "md3_decel" })
-hl.animation({ leaf = "workspaces",       enabled = true, speed = 4,  bezier = "softBounce", style = "slide" })
-hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 4,  bezier = "softBounce", style = "slidefadevert 30%" })
+hl.animation({ leaf = "workspaces",       enabled = true, speed = 8,  bezier = "softBounce", style = "slide" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 8,  bezier = "softBounce", style = "slidefadevert 30%" })
 
 -- Main config
 hl.config({
     xwayland = {
         force_zero_scaling = true,
     },
-    cursor = {
-        no_hardware_cursors = true,
-    },
+    cursor = {},
     general = {
         gaps_in = 9,
         gaps_out = 15,
@@ -68,6 +59,12 @@ hl.config({
             size = 10,
             passes = 1,
             vibrancy = 0.1696,
+        },
+        wobble = {
+            enabled = true,
+            stiffness = 300,
+            damping = 14,
+            intensity = 0.05,
         },
     },
     animations = {
