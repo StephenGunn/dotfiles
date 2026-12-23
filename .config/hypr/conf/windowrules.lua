@@ -136,6 +136,17 @@ hl.window_rule({
     workspace = "4", fullscreen = true,
 })
 
+---------------
+-- Overwatch --
+---------------
+
+hl.window_rule({
+    name = "overwatch-fullscreen",
+    match = { class = "^(steam_app_2357570)$" },
+    fullscreen = true,
+    suppress_event = "fullscreen",
+})
+
 -----------
 -- Keymap --
 -----------

@@ -1,0 +1,12 @@
+[Unit]
+Description=Unstick modifier keys on Hyprland workspace switch
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/dotfiles/scripts/hypr-unstick-keys.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
